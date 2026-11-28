@@ -2,4 +2,4 @@
 
 Team Name: JZN
 
-Team Members: John Nguyen
+Team Members: John Nguyen - jzn0054@auburn.edu
