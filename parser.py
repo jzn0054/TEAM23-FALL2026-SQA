@@ -3,6 +3,7 @@ Akond Rahman
 April 30, 2021 
 Parser to file YAML files
 '''
+from forensics import trace
 import sys
 import ruamel.yaml 
 from ruamel.yaml.scanner import ScannerError
@@ -21,6 +22,7 @@ base_path = r" "
 key_jsonpath_mapping = {}
 
     
+@trace
 def checkIfWeirdYAML(yaml_script):
     '''
     to filter invalid YAMLs such as ./github/workflows/ 
@@ -31,6 +33,7 @@ def checkIfWeirdYAML(yaml_script):
     return val 
 
 
+@trace
 def keyMiner(dic_, value):
   '''
   If you give a value, then this function gets the corresponding key, and the keys that call the key 
@@ -53,6 +56,7 @@ def keyMiner(dic_, value):
 
 
 
+@trace
 def getKeyRecursively(  dict_, list2hold,  depth_ = 0  ) :
     '''
     gives you ALL keys in a regular/nested dictionary 
@@ -109,6 +113,7 @@ def checkIfValidK8SYaml(path2yaml):
 
 
 
+@trace
 def getValsFromKey(dict_, target, list_holder  ):
     '''
     If you give a key, then this function gets the corresponding values 
@@ -126,6 +131,7 @@ def getValsFromKey(dict_, target, list_holder  ):
                     for ls in value:
                         getValsFromKey(ls, target, list_holder)
 
+@trace
 def checkIfValidHelm(path_script):
     val_ret = False 
     if ( (constants.HELM_KW in path_script) or (constants.CHART_KW in path_script) or (constants.SERVICE_KW in path_script) or (constants.INGRESS_KW in path_script)  or(constants.HELM_DEPLOY_KW in path_script) or (constants.CONFIG_KW in path_script) )  and (constants.VALUE_KW in path_script) :
@@ -139,6 +145,7 @@ def readYAMLAsStr( path_script ):
     return yaml_as_str
 
 # This function checks whether our parser throws an exception for reading the YAML file. 
+@trace
 def checkParseError( path_script ):
     flag = True
     with open(path_script, constants.FILE_READ_FLAG) as yml:
@@ -157,6 +164,7 @@ def checkParseError( path_script ):
             print( constants.YAML_SKIPPING_TEXT  )
     return flag
 
+@trace
 def loadMultiYAML( script_ ):
     dicts2ret = []  
     with open(script_, constants.FILE_READ_FLAG  ) as yml_content :
@@ -229,6 +237,7 @@ the parent_path (root jsonpath), paths(additional paths) parameters are optional
 
 This function returns jsonpath for each key in the yaml file and also populates key_jsonpath_mapping dictionary"""
 
+@trace
 def find_json_path_keys(json_file, parent_path='', paths=None):
     #key_jsonpath_mapping = {}
     # print(type(json_file))
@@ -297,6 +306,7 @@ def find_json_path_keys(json_file, parent_path='', paths=None):
 """"The following function is used to update the json path in the key_jsonpath_mapping dictionary.
 Useful in MultiYaml file format but redundant in single yaml Need to merge with the above function """
 
+@trace
 def update_json_paths (paths):
     #[3].metadata.name --> .metadata.name
     regex_remove_initial_index = re.compile("^/?(\[)([0-9])+(\])")
@@ -362,6 +372,7 @@ def show_line_for_paths(  filepath, key): #key_jsonpath_mapping is a global dict
 
 
 
+@trace
 def getSingleDict4MultiDocs( lis_dic ):
     dict2ret = {} 
     key_lis  = []
