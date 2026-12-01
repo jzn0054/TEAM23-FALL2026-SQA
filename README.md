@@ -1,5 +1,5 @@
-# JZN-FALL2026-SQA
+# TEAM23-FALL2026-SQA
 
-Team Name: JZN
+Team Name: TEAM23
 
 Team Members: John Nguyen - jzn0054@auburn.edu
