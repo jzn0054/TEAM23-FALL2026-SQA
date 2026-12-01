@@ -2,12 +2,12 @@
 # SQA Project Report
 
 ## Task Completion
- - [x] Created a [fuzz.py](https://github.com/jzn0054/TEAM23-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/fuzz.py) file that automatically fuzz 10 Python methods and reported any bugs found.
+ - [x] Created a [fuzz.py](https://github.com/jzn0054/TEAM24-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/fuzz.py) file that automatically fuzz 10 Python methods and reported any bugs found.
  - [x] Integrated forensics by modifying 10 python methods.
  - [x] Integrated continuous integration with GitHub Actions.
 
 ## Fuzz Testing
-The [fuzz.py](https://github.com/jzn0054/TEAM23-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/fuzz.py) file tests 10 methods using the [parser.py](https://github.com/jzn0054/TEAM23-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/parser.py) file.
+The [fuzz.py](https://github.com/jzn0054/TEAM24-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/fuzz.py) file tests 10 methods using the [parser.py](https://github.com/jzn0054/TEAM23-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/parser.py) file.
 
 Using random inputs, it ran 500 tests, with 402 passed test and 98 failed test.
 
@@ -20,11 +20,11 @@ Four  bugs were found:
 
 ## Forensics
 
-The [forensics.py](https://github.com/jzn0054/TEAM23-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/forensics.py) file records the method names, the execution times, the argument types, the return types, and the errors.
+The [forensics.py](https://github.com/jzn0054/TEAM24-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/forensics.py) file records the method names, the execution times, the argument types, the return types, and the errors.
 
 ## Continuous Integration
 
-GitHub Actions was set up in [.github/workflows/python.build.yml](https://github.com/jzn0054/TEAM23-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/.github/workflows/python.build.yml) to automatically install the dependencies, check the syntax, and run tests. The workflow did run successfully.
+GitHub Actions was set up in [.github/workflows/python.build.yml](https://github.com/jzn0054/TEAM24-FALL2026-SQA/blob/223f837994dac0a9a8fed8042e9d2440d4a33063/.github/workflows/python.build.yml) to automatically install the dependencies, check the syntax, and run tests. The workflow did run successfully.
 
 ## How to Replicate
 
@@ -36,7 +36,7 @@ python -m unittest -v TEST_PARSING
 python fuzz.py --seed 5710 --rounds 50
 ```
 
-The logs and screenshots are located in the [evidence](https://github.com/jzn0054/TEAM23-FALL2026-SQA/tree/223f837994dac0a9a8fed8042e9d2440d4a33063/evidence) folder. The workflow can be ran from the Actions tab on GitHub.
+The logs and screenshots are located in the [evidence](https://github.com/jzn0054/TEAM24-FALL2026-SQA/tree/223f837994dac0a9a8fed8042e9d2440d4a33063/evidence) folder. The workflow can be ran from the Actions tab on GitHub.
 
 ## Lessons Learned
 
