@@ -1,0 +1,32 @@
+name: SQA Continuous Integration
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest -v TEST_PARSING
+
+      - name: Run fuzz testing
+        run: python fuzz.py --seed 5710 --rounds 50
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-evidence
+          path: evidence/
